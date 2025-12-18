@@ -1,0 +1,435 @@
+@charset "UTF-8";
+
+body {
+  font-family: "Crimson Text", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.site-title {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+  display: inline-block;
+}
+
+li {
+  list-style: none;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+img {
+  object-fit: cover;
+  max-width: 100%;
+}
+
+
+/* header */
+
+header {
+  position: fixed;
+  z-index: 10;
+  position: fixed;
+  z-index: 10;
+  width: 90%;
+  margin: auto;
+  top: 10px;
+  height: 80px;
+  left: 0;
+  right: 0;
+  background: pink;
+  border-radius: 50px;
+}
+
+.menu {
+  margin: 0 auto;
+}
+
+.mainvisual {
+  position: relative;
+}
+
+.mainvisual img {
+  width: 100%;
+}
+
+h1 {
+  color: white;
+}
+
+.menu-item {
+  display: flex; 
+  height: 80px;
+  justify-content: space-between;
+  align-items: center; 
+  padding: 0 40px;
+}
+
+
+
+/* z-indexが要る気がする（使い方もう一回確認したいです） */
+
+
+
+
+/* hamburger */
+
+.toggle-btn {
+  width: 40px;
+  height: 60px;
+  transition: all 0.5s;
+  cursor: pointer;
+  z-index: 20;
+  position: relative;
+}
+
+.toggle-btn span {
+  border: 1px solid white;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #333;
+  transition: all 0.5s;
+
+}
+
+.toggle-btn span:nth-child(1) {
+  top: 22%;
+}
+
+.toggle-btn span:nth-child(2) {
+  top: 44%;
+}
+
+.toggle-btn span:nth-child(3) {
+  top: 66%;
+}
+
+
+
+
+
+nav {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: -1800px;
+  bottom: 0;
+  width: 100%;
+  color: pink;
+  padding: 60px 25px;
+  z-index: 11;
+  transition: all 0.5s;
+  text-align: center;
+
+}
+
+nav a {
+  color: white;
+  font-size: 1.5rem;
+  padding: 30px;
+}
+
+
+.open nav {
+  left: 0;
+  opacity: 1;
+}
+
+#mask {
+  display: none;
+}
+
+.open #mask {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background-color: #f3847e;
+  opacity: 0.7;
+  z-index: 10;
+  cursor: pointer;
+}
+
+/* ナビ内の文字を中央にする方法知りたい */
+
+.open .toggle-btn span:nth-child(1) {
+  top: 50%;
+  transform: rotate(45deg);
+}
+
+.open .toggle-btn span:nth-child(2) {
+  display: none;
+}
+
+.open .toggle-btn span:nth-child(3) {
+  top: 50%;
+  transform: rotate(-45deg);
+} 
+
+/* main */
+
+.section-title {
+  text-align: center;
+  margin: 50px;
+  color: pink;
+}
+
+.concept {
+  display: flex;
+  justify-content: space-between;
+  gap: 52px;
+}
+
+.concept-text p{
+  padding-bottom: 20px;  
+}
+
+.btn-content {
+  text-align: center;
+  margin-top: 45px;
+}
+
+.btn {
+  width: 200px;
+  height: 50px;
+  margin: 0 auto;
+  line-height: 50px;
+  display: pink;
+  color: black;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.btn span {
+  position: relative;
+/*   spanはインライン要素 */
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+/*
+.btn::before 右の赤線
+.btn::after 下の赤線
+.btn span::before 左の赤線
+.btn span::after 上の赤線
+*/
+
+/* 右下角の２線 */
+.btn::before,
+.btn::after {
+  position: absolute;
+  content: "";
+  right: 0;
+  bottom: 0;
+  background: pink;
+  transition: all 0.3s ease;
+}
+
+/* 左上角の２線 */
+.btn span::before,
+.btn span::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  top: 0;
+  background: pink;
+  transition: all 0.3s ease;
+}
+
+/* beforeが縦線、afterが横線 */
+.btn::before,
+.btn span::before {
+  width: 2px;
+  height: 50%;
+}
+.btn::after,
+.btn span::after {
+  width: 20%;
+  height: 2px;
+}
+/*
+ホバー時の縦の動作
+縦線の高さを100%にする
+*/
+.btn:hover::before,
+.btn span:hover::before {
+  height: 100%;
+}
+/*
+ホバー時の横の動作
+横線の横幅を100%にする
+*/
+.btn:hover::after,
+.btn span:hover::after {
+  width: 100%;
+}
+
+
+
+.text-title {
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.text p {
+  padding: 20px 0;
+}
+
+
+
+
+
+/* news */
+.news-list {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 0 auto;
+}
+
+.news-list dl {
+  margin: 0 auto;
+}
+
+
+
+.news-list dt {
+  width: 20%;
+  padding-top: 30px;
+  padding-left: 20px;
+  border-bottom: 1px dotted gray;
+
+}
+
+.news-list dd {
+  width: 80%;
+  padding-top: 30px;
+  border-bottom: 1px dotted gray;
+}
+
+/* gallery */
+.image img {
+  width: 100%;
+}
+
+.image li {
+  padding: 0 10px;
+}
+
+/* contact */
+.contact {
+  margin-bottom: 50px;
+}
+
+.contact-form {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.contact-form dt {
+  width: 20%;
+
+}
+
+.contact-form dd {
+  width: 80%;
+  border: 1px solid gray;
+  margin-bottom: 30px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+}
+
+textarea {
+  width: 100%;
+  height: 142px;
+  padding: 10px;
+}
+
+.btn input {
+  padding: 0;
+}
+
+/* footer */
+
+footer {
+  background-image: url(../img/footer.jpg);
+  background-size: cover;
+  height: 406px;
+  align-items: center;
+}
+
+.site-title p {
+  font-size: 1.9rem;
+}
+
+iframe {
+  width: 100%;
+  height: 300px;
+}
+
+.access {
+  display: flex;
+  padding: 50px 24px;
+  justify-content: space-between;
+}
+
+
+.footer-text {
+  width: 30%;
+}
+
+.map {
+  width: 60%;
+}
+
+
+@media (max-width: 880px) {
+
+  .concept {
+    flex-direction: column;
+  }
+
+  .contact-form {
+    flex-direction: column;
+  }
+
+  
+.contact-form dt {
+  width: 100%;
+
+}
+
+.contact-form dd {
+  width: 100%;
+}
+
+  .access {
+    flex-direction: column;
+  }
+
+  .footer-text {
+    width: 100%;
+  }
+  
+  .map {
+    width: 100%;
+  }
+}
